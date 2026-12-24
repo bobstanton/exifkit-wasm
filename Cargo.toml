@@ -1,0 +1,16 @@
+[package]
+name = "exifkit-wasm"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+exifkit = { version = "=0.3.0", default-features = false, features = ["jpeg", "png-legacy", "webp", "heif", "tiff", "jxl", "cr3"] }
+
+[profile.release]
+opt-level = "s"
+strip = true
+lto = true
